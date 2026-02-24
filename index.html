@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PerpusKu - Perpustakaan Digital Modern</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/index.css" />
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="logo">Perpus<span>Ku</span></div>
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#rekomendasi">Rekomendasi</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-login">Login</button>
+        <a href="admin.html" class="btn-daftar" style="text-decoration: none;">Daftar</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="hero-content">
+        <div class="hero-badge" id="heroBadge">
+          <span></span> Perpustakaan Digital Modern
+        </div>
+        <h1 id="heroTitle">
+          Temukan Buku<br />
+          <span class="green">Favoritmu</span> Dengan<br />
+          Mudah
+        </h1>
+        <p id="heroDesc">
+          Akses ribuan koleksi buku digital dan fisik dari mana saja. Bergabung
+          dengan komunitas pembaca yang terus berkembang.
+        </p>
+        <div class="search-bar" id="searchBar">
+          <input type="text" placeholder="Cari judul buku, penulis..." />
+          <button>Cari</button>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat">
+            <div class="stat-dot"></div>
+            <strong>10,000+</strong>&nbsp;Buku
+          </div>
+          <div class="stat">
+            <div class="stat-dot"></div>
+            <strong>5,000+</strong>&nbsp;Anggota
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <div class="floating-dot-1"></div>
+        <div class="floating-dot-2"></div>
+        <div class="hero-book-card" id="heroBookCard">
+          <div class="book-illustration">📖</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section id="rekomendasi">
+      <div class="reko-header reveal">
+        <div class="reko-header-left">
+          <div class="section-label">Rekomendasi</div>
+          <h2 class="section-title">
+            Rekomendasi <span class="green">Buku</span>
+          </h2>
+          <p>Koleksi buku terpilih yang wajib kamu baca tahun ini</p>
+          <div class="bestseller-badge" id="bestsellerBadge">
+            <div class="badge-text">Best</div>
+            <div class="badge-text">Seller</div>
+            <div class="badge-year">2024</div>
+          </div>
+        </div>
+        <div class="book-grid">
+          <!-- Row 1 -->
+          <div class="book-card reveal">
+            <div class="book-cover mint">
+              <div class="book-cover-title">Filosofi Teras</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">Filosofi Teras</div>
+              <div class="book-author">Henry Manampiring</div>
+              <div class="book-rating">
+                <span class="stars">★★★★★</span> 4.8
+              </div>
+            </div>
+          </div>
+          <div class="book-card reveal">
+            <div class="book-cover peach">
+              <div class="book-cover-title">Atomic Habits</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">Atomic Habits</div>
+              <div class="book-author">James Clear</div>
+              <div class="book-rating">
+                <span class="stars">★★★★★</span> 4.9
+              </div>
+            </div>
+          </div>
+          <div class="book-card reveal">
+            <div class="book-cover lavender">
+              <div class="book-cover-title">Laut Bercerita</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">Laut Bercerita</div>
+              <div class="book-author">Leila S. Chudori</div>
+              <div class="book-rating">
+                <span class="stars">★★★★☆</span> 4.7
+              </div>
+            </div>
+          </div>
+          <div class="book-card reveal">
+            <div class="book-cover sand">
+              <div class="book-cover-title">Bumi Manusia</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">Bumi Manusia</div>
+              <div class="book-author">Pramoedya A.T.</div>
+              <div class="book-rating">
+                <span class="stars">★★★★★</span> 4.9
+              </div>
+            </div>
+          </div>
+          <!-- Row 2 -->
+          <div class="book-card reveal">
+            <div class="book-cover lavender">
+              <div class="book-cover-title">Educated</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">Educated</div>
+              <div class="book-author">Tara Westover</div>
+              <div class="book-rating">
+                <span class="stars">★★★★☆</span> 4.6
+              </div>
+            </div>
+          </div>
+          <div class="book-card reveal">
+            <div class="book-cover peach">
+              <div class="book-cover-title">Dilan 1990</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">Dilan 1990</div>
+              <div class="book-author">Pidi Baiq</div>
+              <div class="book-rating">
+                <span class="stars">★★★★☆</span> 4.5
+              </div>
+            </div>
+          </div>
+          <div class="book-card reveal">
+            <div class="book-cover mint">
+              <div class="book-cover-title">Laskar Pelangi</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">Laskar Pelangi</div>
+              <div class="book-author">Andrea Hirata</div>
+              <div class="book-rating">
+                <span class="stars">★★★★☆</span> 4.8
+              </div>
+            </div>
+          </div>
+          <div class="book-card reveal">
+            <div class="book-cover sand">
+              <div class="book-cover-title">The Alchemist</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title">The Alchemist</div>
+              <div class="book-author">Paulo Coelho</div>
+              <div class="book-rating">
+                <span class="stars">★★★★☆</span> 4.7
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tentang" style="padding: 0 60px 100px">
+      <div class="about-card reveal">
+        <div class="about-inner">
+          <div class="about-label">Tentang Kami</div>
+          <h2>Ruang Baca yang<br />Menginspirasi Generasi</h2>
+          <p>
+            PerpusKu hadir sebagai perpustakaan digital modern yang
+            menghubungkan pembaca dengan pengetahuan. Kami percaya bahwa setiap
+            buku membuka jendela dunia baru.
+          </p>
+          <button class="btn-outline">Pelajari Lebih Lanjut</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="layanan">
+      <div class="services-header reveal">
+        <div class="section-label">Layanan</div>
+        <h2 class="section-title">Layanan <span class="green">Kami</span></h2>
+        <p>
+          Berbagai layanan terbaik untuk mendukung kegiatan membaca dan
+          belajarmu
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">📚</div>
+          <h3>Peminjaman Buku</h3>
+          <p>
+            Pinjam buku fisik atau digital kapan saja dengan proses cepat dan
+            mudah.
+          </p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">💬</div>
+          <h3>Ruang Diskusi</h3>
+          <p>
+            Ruang diskusi nyaman untuk belajar kelompok dan berbagi pengetahuan.
+          </p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🕐</div>
+          <h3>Akses 24 Jam</h3>
+          <p>
+            Perpustakaan digital yang bisa diakses 24 jam penuh dari perangkat
+            apapun.
+          </p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">💻</div>
+          <h3>E-Library</h3>
+          <p>Koleksi e-book lengkap dengan fitur bookmark dan highlight.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="logo">Perpus<span>Ku</span></div>
+      <div class="footer-copy">© 2024 PerpusKu. Semua hak dilindungi.</div>
+      <div class="footer-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#rekomendasi">Rekomendasi</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#layanan">Layanan</a>
+      </div>
+    </footer>
+
+    <!-- BOOK OPEN OVERLAY -->
+    <div class="book-open-overlay" id="bookOverlay">
+      <div
+        style="
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        "
+      >
+        <button class="close-btn" id="closeBtn" onclick="closeBook()">✕</button>
+
+        <div class="book-scene">
+          <div class="book-wrap" id="bookWrap">
+            <!-- Cover -->
+            <div class="b-cover" id="bookCover">
+              <div class="b-badge">Best Seller</div>
+              <div class="b-title">Filosofi<br />Teras</div>
+              <div class="b-author">Henry Manampiring</div>
+              <div class="b-year">2024</div>
+            </div>
+
+            <!-- Pages -->
+            <div class="pages-container" id="pagesContainer">
+              <!-- Page 3 (deepest) -->
+              <div class="page page-3" id="page3">
+                <div class="page-num">— 3 —</div>
+                <div class="page-chapter"></div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="pl f"></div>
+                <div class="pl s"></div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="pl xs"></div>
+                <div class="page-img">🌿</div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="pl f"></div>
+                <div class="pl s"></div>
+                <div class="pl f"></div>
+              </div>
+
+              <!-- Page 2 -->
+              <div class="page page-2" id="page2">
+                <div class="page-num">— 2 —</div>
+                <div class="page-chapter" style="background: #d4c8b8"></div>
+                <div class="pl f"></div>
+                <div class="pl s"></div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="pl f"></div>
+                <div class="pl s"></div>
+                <div class="page-img">☀️</div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="pl f"></div>
+                <div class="pl xs"></div>
+                <div class="pl f"></div>
+              </div>
+
+              <!-- Page 1 (top/first) -->
+              <div class="page page-1" id="page1">
+                <div class="page-num">— 1 —</div>
+                <div class="page-chapter"></div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="pl f"></div>
+                <div class="pl s"></div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="page-img">✨</div>
+                <div class="pl f"></div>
+                <div class="pl m"></div>
+                <div class="pl f"></div>
+                <div class="pl s"></div>
+              </div>
+            </div>
+            <!-- /pages-container -->
+          </div>
+          <!-- /book-wrap -->
+        </div>
+        <!-- /book-scene -->
+
+        <!-- Page navigation -->
+        <div class="page-nav">
+          <button class="page-btn" id="prevBtn" onclick="prevPage()" disabled>
+            ◀
+          </button>
+          <span class="page-indicator" id="pageIndicator">Hal. 1 / 3</span>
+          <button class="page-btn" id="nextBtn" onclick="nextPage()">▶</button>
+        </div>
+        <p
+          style="
+            text-align: center;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 10px;
+            font-size: 0.72rem;
+          "
+        >
+          Tekan ◀ ▶ untuk membalik halaman · ✕ untuk menutup
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // ── NAV SCROLL ──────────────────────────────────────────
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 30);
+      });
+
+      // ── HERO ANIMATIONS ─────────────────────────────────────
+      window.addEventListener("load", () => {
+        const badge = document.getElementById("heroBadge");
+        const title = document.getElementById("heroTitle");
+        const desc = document.getElementById("heroDesc");
+        const search = document.getElementById("searchBar");
+        const stats = document.getElementById("heroStats");
+        const card = document.getElementById("heroBookCard");
+
+        const show = (el, delay, extra = "") =>
+          setTimeout(() => {
+            el.style.cssText += `opacity:1;transform:translateY(0)${extra};transition:all 0.65s ease;`;
+          }, delay);
+
+        show(badge, 200);
+        show(title, 380);
+        show(desc, 560);
+        show(search, 700);
+        show(stats, 860);
+        setTimeout(() => {
+          card.style.cssText +=
+            "opacity:1;transform:scale(1);transition:all 0.85s cubic-bezier(0.175,0.885,0.32,1.275);";
+        }, 300);
+      });
+
+      // ── SCROLL REVEAL ────────────────────────────────────────
+      const revealEls = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Array.from(revealEls).indexOf(entry.target);
+              const delay = (idx % 4) * 80;
+              setTimeout(() => entry.target.classList.add("visible"), delay);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      // ── MULTI-PAGE BOOK ──────────────────────────────────────
+      let bookOpen = false;
+      let isAnimating = false;
+      let currentPage = 1; // 1 = first page visible, 3 = last page visible
+      const TOTAL_PAGES = 3;
+
+      function setPageStates() {
+        // After flip, restore z-index order based on currentPage
+        // Pages already shown (index < currentPage) are "flipped" (rotateY -180deg, behind)
+        // Pages to show are stacked normally
+        for (let i = 1; i <= TOTAL_PAGES; i++) {
+          const el = document.getElementById("page" + i);
+          el.style.transition = "none";
+          if (i < currentPage) {
+            el.style.transform = "rotateY(-180deg)";
+            el.style.zIndex = i;
+          } else {
+            el.style.transform = "rotateY(0deg)";
+            el.style.zIndex = TOTAL_PAGES + 1 - i;
+          }
+          el.classList.remove("flipping-forward", "flipping-backward");
+        }
+
+        document.getElementById("prevBtn").disabled = currentPage === 1;
+        document.getElementById("nextBtn").disabled =
+          currentPage === TOTAL_PAGES;
+        document.getElementById("pageIndicator").textContent =
+          `Hal. ${currentPage} / ${TOTAL_PAGES}`;
+      }
+
+      function nextPage() {
+        if (isAnimating || currentPage >= TOTAL_PAGES) return;
+        isAnimating = true;
+
+        const pageEl = document.getElementById("page" + currentPage);
+        pageEl.style.zIndex = 20;
+        pageEl.classList.add("flipping-forward");
+
+        pageEl.addEventListener(
+          "animationend",
+          () => {
+            currentPage++;
+            setPageStates();
+            isAnimating = false;
+          },
+          { once: true },
+        );
+
+        document.getElementById("prevBtn").disabled = false;
+        document.getElementById("nextBtn").disabled =
+          currentPage + 1 > TOTAL_PAGES;
+        document.getElementById("pageIndicator").textContent =
+          `Hal. ${currentPage + 1} / ${TOTAL_PAGES}`;
+      }
+
+      function prevPage() {
+        if (isAnimating || currentPage <= 1) return;
+        isAnimating = true;
+
+        const pageEl = document.getElementById("page" + (currentPage - 1));
+        pageEl.style.zIndex = 20;
+        pageEl.classList.add("flipping-backward");
+
+        pageEl.addEventListener(
+          "animationend",
+          () => {
+            currentPage--;
+            setPageStates();
+            isAnimating = false;
+          },
+          { once: true },
+        );
+
+        document.getElementById("prevBtn").disabled = currentPage - 1 <= 1;
+        document.getElementById("nextBtn").disabled = false;
+        document.getElementById("pageIndicator").textContent =
+          `Hal. ${currentPage - 1} / ${TOTAL_PAGES}`;
+      }
+
+      function openBook() {
+        if (bookOpen) return;
+        const overlay = document.getElementById("bookOverlay");
+        currentPage = 1;
+        setPageStates();
+
+        overlay.classList.add("active");
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => overlay.classList.add("visible")),
+        );
+        bookOpen = true;
+
+        // Badge press animation
+        const badge = document.getElementById("bestsellerBadge");
+        badge.style.transform = "scale(0.92)";
+        setTimeout(() => (badge.style.transform = ""), 180);
+      }
+
+      function closeBook() {
+        if (!bookOpen) return;
+        const overlay = document.getElementById("bookOverlay");
+
+        overlay.classList.remove("visible");
+        setTimeout(() => {
+          overlay.classList.remove("active");
+          bookOpen = false;
+        }, 420);
+      }
+
+      // Bestseller badge toggle
+      document
+        .getElementById("bestsellerBadge")
+        .addEventListener("click", () => {
+          bookOpen ? closeBook() : openBook();
+        });
+
+      // ── SMOOTH SCROLL ─────────────────────────────────────────
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelector(a.getAttribute("href"))
+            ?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>

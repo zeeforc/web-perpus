@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eduhouse — Education Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/admin.css"/>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- ══════ SIDEBAR ══════ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand"><h1>Edu<span>house</span></h1></div>
+
+    <div class="sidebar-label">Main Menu</div>
+    <ul class="sidebar-menu" id="mainMenu">
+      <li><a data-page="dashboard" class="active" onclick="navigate(event,'dashboard')">
+        <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard
+      </a></li>
+      <li><a data-page="book" onclick="navigate(event,'book')">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Book
+      </a></li>
+      <li><a data-page="bestseller" onclick="navigate(event,'bestseller')">
+        <svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Best Seller
+      </a></li>
+    </ul>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Setting</div>
+    <ul class="sidebar-menu sidebar-footer">
+      <li><a onclick="return false">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile
+      </a></li>
+      <li><a onclick="return false">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Setting
+      </a></li>
+      <li><a style="color:var(--pink)" onclick="return false">
+        <svg class="nav-icon" viewBox="0 0 24 24" style="stroke:var(--pink)"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout
+      </a></li>
+    </ul>
+  </aside>
+
+  <!-- ══════ MAIN ══════ -->
+  <main class="main" id="mainContent">
+
+    <!-- ─────────────────────────────────────
+         PAGE: DASHBOARD
+    ───────────────────────────────────────── -->
+    <div class="page active" id="page-dashboard">
+      <div class="top-header">
+        <div class="search-wrap">
+          <svg class="s-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search courses, mentors..."/>
+        </div>
+        <div class="header-actions">
+          <button class="notif-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+          <div class="avatar">JD</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Course in Progress</h2>
+        <a class="view-all">View All →</a>
+      </div>
+
+      <div class="courses-grid">
+        <div class="course-card blue">
+          <div class="card-top"><span class="card-date">Dec 15, 2020</span>
+            <div class="card-icon-wrap blue"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg></div>
+          </div>
+          <h3>App Design</h3>
+          <p>Learn App design from our expert trainer. A comprehensive guide to using sketch for designing.</p>
+          <div class="progress-label"><span>Progress</span><span data-target="20">0%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="20"></div></div>
+        </div>
+        <div class="course-card pink">
+          <div class="card-top"><span class="card-date">Dec 15, 2020</span>
+            <div class="card-icon-wrap pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10z"/></svg></div>
+          </div>
+          <h3>Web Design</h3>
+          <p>Learn Web design from our expert trainer. A comprehensive guide to using sketch for designing.</p>
+          <div class="progress-label"><span>Progress</span><span data-target="80">0%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="80"></div></div>
+        </div>
+        <div class="course-card teal">
+          <div class="card-top"><span class="card-date">Dec 15, 2020</span>
+            <div class="card-icon-wrap teal"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          </div>
+          <h3>Dashboard</h3>
+          <p>Learn Typography from our expert trainer. A comprehensive guide to using sketch for designing.</p>
+          <div class="progress-label"><span>Progress</span><span data-target="50">0%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="50"></div></div>
+        </div>
+      </div>
+
+      <!-- <div class="card-box">
+        <div class="card-box-header"><h2>Top Mentors</h2><a class="view-all">View All →</a></div>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Profession</th><th>Courses</th><th>Followers</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="person-cell"><div class="person-av av-pink">SS</div><div><div class="person-name">Shine Smith</div><div class="person-sub">@shinesmith</div></div></div></td>
+              <td><span class="badge badge-pink">UI/UX Designer</span></td>
+              <td><span class="stat-num">18</span><span class="stat-sub">courses</span></td>
+              <td><span class="stat-num">1,200</span><span class="stat-sub">followers</span></td>
+              <td><div class="action-cell"><button class="btn-follow" onclick="toggleFollow(this)">+ Follow</button><button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button></div></td>
+            </tr>
+            <tr>
+              <td><div class="person-cell"><div class="person-av av-blue">MK</div><div><div class="person-name">Mikel</div><div class="person-sub">@mikeldev</div></div></div></td>
+              <td><span class="badge badge-blue">Marketer</span></td>
+              <td><span class="stat-num">24</span><span class="stat-sub">courses</span></td>
+              <td><span class="stat-num">900</span><span class="stat-sub">followers</span></td>
+              <td><div class="action-cell"><button class="btn-follow" onclick="toggleFollow(this)">+ Follow</button><button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button></div></td>
+            </tr>
+            <tr>
+              <td><div class="person-cell"><div class="person-av av-green">TG</div><div><div class="person-name">Tohid Golakar</div><div class="person-sub">@tohidgolakar</div></div></div></td>
+              <td><span class="badge badge-green">Android Dev</span></td>
+              <td><span class="stat-num">64</span><span class="stat-sub">courses</span></td>
+              <td><span class="stat-num">1,590</span><span class="stat-sub">followers</span></td>
+              <td><div class="action-cell"><button class="btn-follow following" onclick="toggleFollow(this)">✓ Following</button><button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button></div></td>
+            </tr>
+            <tr>
+              <td><div class="person-cell"><div class="person-av av-orange">MS</div><div><div class="person-name">Md Sakib</div><div class="person-sub">@mdsakib</div></div></div></td>
+              <td><span class="badge badge-blue">Frontend Dev</span></td>
+              <td><span class="stat-num">85</span><span class="stat-sub">courses</span></td>
+              <td><span class="stat-num">3,400</span><span class="stat-sub">followers</span></td>
+              <td><div class="action-cell"><button class="btn-follow" onclick="toggleFollow(this)">+ Follow</button><button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div> -->
+    </div><!-- /dashboard -->
+
+    <!-- ─────────────────────────────────────
+         PAGE: BOOK
+    ───────────────────────────────────────── -->
+    <div class="page" id="page-book">
+      <div class="top-header">
+        <div class="search-wrap">
+          <svg class="s-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search books, authors..."/>
+        </div>
+        <div class="header-actions">
+          <button class="notif-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+          <div class="avatar">JD</div>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-card-header">
+          <div><h2>📚 Book Collection</h2><p>Manage all available books in the library</p></div>
+          <button class="btn-add" onclick="openModal('book')">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add New Book
+          </button>
+        </div>
+        <div class="stats-strip">
+          <div class="stats-strip-item"><div class="s-num">1,240</div><div class="s-label">Total Books</div></div>
+          <div class="stats-strip-item"><div class="s-num" style="color:var(--green)">348</div><div class="s-label">Available</div></div>
+          <div class="stats-strip-item"><div class="s-num" style="color:var(--primary)">892</div><div class="s-label">Borrowed</div></div>
+          <div class="stats-strip-item"><div class="s-num" style="color:var(--pink)">12</div><div class="s-label">Overdue</div></div>
+        </div>
+        <div class="table-scroll-wrap">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>Title</th><th>Author</th><th>Category</th><th>Year</th><th>Status</th><th style="text-align:center">Action</th></tr></thead>
+          <tbody id="bookTableBody">
+            <tr><td><span class="stat-num">001</span></td><td><div class="person-cell"><div class="person-av av-blue" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📖</div><div><div class="person-name">Atomic Habits</div><div class="person-sub">ISBN: 978-0-7352-1129-4</div></div></div></td><td>James Clear</td><td><span class="badge badge-blue">Self Help</span></td><td>2018</td><td><span class="badge badge-green">Available</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('book')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="stat-num">002</span></td><td><div class="person-cell"><div class="person-av av-pink" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📘</div><div><div class="person-name">Deep Work</div><div class="person-sub">ISBN: 978-1-4555-8669-1</div></div></div></td><td>Cal Newport</td><td><span class="badge badge-purple">Productivity</span></td><td>2016</td><td><span class="badge badge-orange">Borrowed</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('book')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="stat-num">003</span></td><td><div class="person-cell"><div class="person-av av-green" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📗</div><div><div class="person-name">The Pragmatic Programmer</div><div class="person-sub">ISBN: 978-0-13-595705-9</div></div></div></td><td>Hunt & Thomas</td><td><span class="badge badge-teal">Tech</span></td><td>2019</td><td><span class="badge badge-green">Available</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('book')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="stat-num">004</span></td><td><div class="person-cell"><div class="person-av av-orange" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📙</div><div><div class="person-name">Clean Code</div><div class="person-sub">ISBN: 978-0-13-235088-4</div></div></div></td><td>Robert C. Martin</td><td><span class="badge badge-teal">Tech</span></td><td>2008</td><td><span class="badge badge-pink">Overdue</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('book')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="stat-num">005</span></td><td><div class="person-cell"><div class="person-av av-purple" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📕</div><div><div class="person-name">Thinking, Fast and Slow</div><div class="person-sub">ISBN: 978-0-374-53355-7</div></div></div></td><td>Daniel Kahneman</td><td><span class="badge badge-blue">Psychology</span></td><td>2011</td><td><span class="badge badge-green">Available</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('book')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+          </tbody>
+        </table>
+        </div><!-- /table-scroll-wrap -->
+      </div>
+    </div><!-- /book -->
+
+    <!-- ─────────────────────────────────────
+         PAGE: BEST SELLER
+    ───────────────────────────────────────── -->
+    <div class="page" id="page-bestseller">
+      <div class="top-header">
+        <div class="search-wrap">
+          <svg class="s-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search bestsellers..."/>
+        </div>
+        <div class="header-actions">
+          <button class="notif-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+          <div class="avatar">JD</div>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-card-header">
+          <div><h2>🏆 Best Seller Books</h2><p>Top ranked books based on sales & ratings</p></div>
+          <button class="btn-add" onclick="openModal('bestseller')">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Best Seller
+          </button>
+        </div>
+        <div class="stats-strip">
+          <div class="stats-strip-item"><div class="s-num" style="color:var(--primary)">⭐ 4.9</div><div class="s-label">Avg Rating</div></div>
+          <div class="stats-strip-item"><div class="s-num">52K</div><div class="s-label">Total Sales</div></div>
+          <div class="stats-strip-item"><div class="s-num" style="color:var(--green)">28</div><div class="s-label">New This Month</div></div>
+          <div class="stats-strip-item"><div class="s-num" style="color:var(--blue)">6</div><div class="s-label">Categories</div></div>
+        </div>
+        <div class="table-scroll-wrap">
+        <table class="data-table">
+          <thead><tr><th>Rank</th><th>Title</th><th>Author</th><th>Category</th><th>Sales</th><th>Rating</th><th style="text-align:center">Action</th></tr></thead>
+          <tbody id="bsTableBody">
+            <tr><td><span class="rank-badge rank-1">1</span></td><td><div class="person-cell"><div class="person-av av-orange" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">🥇</div><div><div class="person-name">Atomic Habits</div><div class="person-sub">James Clear</div></div></div></td><td>James Clear</td><td><span class="badge badge-blue">Self Help</span></td><td><span class="stat-num">15,200</span></td><td><span class="stars">★★★★★</span><span class="rating-val">4.9</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('bestseller')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="rank-badge rank-2">2</span></td><td><div class="person-cell"><div class="person-av av-blue" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">🥈</div><div><div class="person-name">The Alchemist</div><div class="person-sub">Paulo Coelho</div></div></div></td><td>Paulo Coelho</td><td><span class="badge badge-purple">Fiction</span></td><td><span class="stat-num">12,800</span></td><td><span class="stars">★★★★★</span><span class="rating-val">4.8</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('bestseller')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="rank-badge rank-3">3</span></td><td><div class="person-cell"><div class="person-av av-pink" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">🥉</div><div><div class="person-name">Deep Work</div><div class="person-sub">Cal Newport</div></div></div></td><td>Cal Newport</td><td><span class="badge badge-purple">Productivity</span></td><td><span class="stat-num">9,400</span></td><td><span class="stars">★★★★★</span><span class="rating-val">4.8</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('bestseller')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="rank-badge rank-n">4</span></td><td><div class="person-cell"><div class="person-av av-green" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📗</div><div><div class="person-name">Sapiens</div><div class="person-sub">Yuval Noah Harari</div></div></div></td><td>Yuval Noah Harari</td><td><span class="badge badge-green">History</span></td><td><span class="stat-num">8,100</span></td><td><span class="stars">★★★★☆</span><span class="rating-val">4.7</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('bestseller')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+            <tr><td><span class="rank-badge rank-n">5</span></td><td><div class="person-cell"><div class="person-av av-purple" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📕</div><div><div class="person-name">Clean Code</div><div class="person-sub">Robert C. Martin</div></div></div></td><td>Robert C. Martin</td><td><span class="badge badge-teal">Tech</span></td><td><span class="stat-num">7,350</span></td><td><span class="stars">★★★★☆</span><span class="rating-val">4.6</span></td><td><div class="action-cell"><button class="btn-edit" onclick="openModal('bestseller')">Edit</button><button class="btn-del" onclick="deleteRow(this)">Delete</button></div></td></tr>
+          </tbody>
+        </table>
+        </div><!-- /table-scroll-wrap -->
+      </div>
+    </div><!-- /bestseller -->
+
+  </main>
+
+  <!-- ══════ RIGHT PANEL ══════ -->
+  <aside class="right-panel">
+    <div class="sub-card">
+      <span class="sub-illus">🐷</span>
+      <h3>You have 5 days left on your subscription</h3>
+      <p class="sub-timer">Expires in <strong>5 days</strong></p>
+      <button class="btn-upgrade" onclick="showToast('Redirecting to Pro plans...','success')">⚡ Upgrade to Pro</button>
+    </div>
+    <div>
+      <div class="sidebar-label" style="padding:0;margin-bottom:10px">Your Stats</div>
+      <div class="stat-mini-grid">
+        <div class="stat-mini"><span class="si">📚</span><span class="sv">12</span><span class="sl">Courses</span></div>
+        <div class="stat-mini"><span class="si">🏆</span><span class="sv">7</span><span class="sl">Completed</span></div>
+        <div class="stat-mini"><span class="si">⏱️</span><span class="sv">84h</span><span class="sl">Hours</span></div>
+        <div class="stat-mini"><span class="si">🎯</span><span class="sv">94%</span><span class="sl">Score</span></div>
+      </div>
+    </div>
+    <!-- <div class="quick-links">
+      <h3>Quick Access</h3>
+      <div class="quick-link-item"><div class="quick-link-icon" style="background:#fff3dc">📖</div><span>Browse E-Books</span></div>
+      <div class="quick-link-item"><div class="quick-link-icon" style="background:#e8f0fd">🎓</div><span>Live Sessions</span></div>
+      <div class="quick-link-item"><div class="quick-link-icon" style="background:#e3f8ed">📝</div><span>My Certificates</span></div>
+      <div class="quick-link-item"><div class="quick-link-icon" style="background:#fde8ef">💬</div><span>Discussion Forum</span></div>
+    </div> -->
+  </aside>
+</div>
+
+<!-- ══════ MODAL ══════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon" id="modalIcon" style="background:var(--primary-soft)">
+          <svg viewBox="0 0 24 24" id="modalIconSvg" style="stroke:var(--primary)">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <div><h2 id="modalTitle">Add New Book</h2><p id="modalSub">Fill in the details below</p></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="mainForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Full Name <span>*</span></label>
+            <input type="text" class="form-input" id="f-fullName" placeholder="e.g. John Doe"/>
+            <span class="error-msg" id="fe-fullName">⚠ Name must be at least 2 characters</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span>*</span></label>
+            <input type="email" class="form-input" id="f-email" placeholder="e.g. john@example.com"/>
+            <span class="error-msg" id="fe-email">⚠ Enter a valid email address</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="label-f3">Book Title <span>*</span></label>
+            <input type="text" class="form-input" id="f-courseTitle" placeholder="e.g. Atomic Habits"/>
+            <span class="error-msg" id="fe-courseTitle">⚠ This field is required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category <span>*</span></label>
+            <div class="form-select-wrap">
+              <select class="form-select form-input" id="f-category">
+                <option value="">— Select category —</option>
+                <option value="Self Help">Self Help</option>
+                <option value="Productivity">Productivity</option>
+                <option value="Tech">Tech</option>
+                <option value="Fiction">Fiction</option>
+                <option value="History">History</option>
+                <option value="Psychology">Psychology</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Development">Development</option>
+              </select>
+            </div>
+            <span class="error-msg" id="fe-category">⚠ Please select a category</span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Description <span>*</span></label>
+            <textarea class="form-textarea" id="f-description" placeholder="Describe the content or why it's recommended..."></textarea>
+            <span class="error-msg" id="fe-description">⚠ Description must be at least 10 characters</span>
+          </div>
+        </div>
+        <div class="form-footer">
+          <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-submit">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Save Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   SPA ROUTER — no-refresh page switching
+════════════════════════════════════════ */
+let currentPage = 'dashboard';
+let isNavigating = false;
+
+function navigate(e, pageId) {
+  e.preventDefault();
+  if (pageId === currentPage || isNavigating) return;
+  isNavigating = true;
+
+  // Highlight active nav link
+  document.querySelectorAll('#mainMenu a').forEach(a => a.classList.remove('active'));
+  const hit = document.querySelector(`#mainMenu [data-page="${pageId}"]`);
+  if (hit) hit.classList.add('active');
+
+  // Fade-out current page
+  const oldPage = document.getElementById('page-' + currentPage);
+  oldPage.classList.remove('active');
+  oldPage.classList.add('leaving');
+
+  setTimeout(() => {
+    oldPage.classList.remove('leaving');
+
+    // Activate new page — CSS animation fires via .active
+    const newPage = document.getElementById('page-' + pageId);
+    newPage.classList.add('active');
+
+    // Scroll to top
+    document.getElementById('mainContent').scrollTop = 0;
+    currentPage = pageId;
+    isNavigating = false;
+
+    // Re-run progress bars if back on dashboard
+    if (pageId === 'dashboard') runProgressBars();
+  }, 280);
+}
+
+/* ════════════════════════════════════════
+   PROGRESS BARS
+════════════════════════════════════════ */
+function runProgressBars() {
+  setTimeout(() => {
+    document.querySelectorAll('#page-dashboard .progress-fill').forEach(b => {
+      b.style.width = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => b.style.width = b.dataset.width + '%'));
+    });
+    document.querySelectorAll('#page-dashboard [data-target]').forEach(el => countUp(el, +el.dataset.target));
+  }, 200);
+}
+
+function countUp(el, target) {
+  const dur = 1100, t0 = performance.now();
+  const tick = t => {
+    const p = Math.min((t - t0) / dur, 1);
+    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target) + '%';
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener('load', runProgressBars);
+
+/* ════════════════════════════════════════
+   MODAL
+════════════════════════════════════════ */
+let modalCtx = '';
+
+function openModal(ctx) {
+  modalCtx = ctx;
+  const isBs = ctx === 'bestseller';
+
+  document.getElementById('modalTitle').textContent = isBs ? 'Add Best Seller' : 'Add New Book';
+  document.getElementById('modalSub').textContent   = isBs ? 'Register a new bestselling book' : 'Fill in the book details below';
+  document.getElementById('label-f3').innerHTML     = (isBs ? 'Book Title' : 'Book Title') + ' <span>*</span>';
+  document.getElementById('f-courseTitle').placeholder = isBs ? 'e.g. The Alchemist' : 'e.g. Atomic Habits';
+  document.getElementById('modalIcon').style.background = isBs ? 'var(--primary-soft)' : 'var(--blue-soft)';
+  document.getElementById('modalIconSvg').style.stroke   = isBs ? 'var(--primary)' : 'var(--blue)';
+
+  resetForm();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ════════════════════════════════════════
+   FORM VALIDATION
+════════════════════════════════════════ */
+const vRules = {
+  'f-fullName':    v => v.trim().length >= 2,
+  'f-email':       v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  'f-courseTitle': v => v.trim().length >= 2,
+  'f-category':    v => v !== '',
+  'f-description': v => v.trim().length >= 10
+};
+const vMsg = {
+  'f-fullName':    '⚠ Name must be at least 2 characters',
+  'f-email':       '⚠ Enter a valid email address',
+  'f-courseTitle': '⚠ Title must be at least 2 characters',
+  'f-category':    '⚠ Please select a category',
+  'f-description': '⚠ Description must be at least 10 characters'
+};
+
+function vField(id) {
+  const inp = document.getElementById(id);
+  const err = document.getElementById('fe-' + id.slice(2));
+  const ok  = vRules[id](inp.value);
+  inp.classList.toggle('error', !ok);
+  if (err) { err.textContent = vMsg[id]; err.classList.toggle('show', !ok); }
+  return ok;
+}
+
+Object.keys(vRules).forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('blur',  () => vField(id));
+  el.addEventListener('input', () => { if (el.classList.contains('error')) vField(id); });
+});
+
+document.getElementById('mainForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const ok = Object.keys(vRules).map(vField).every(Boolean);
+  if (!ok) { showToast('Please fix the highlighted errors.', 'error'); return; }
+
+  const title  = document.getElementById('f-courseTitle').value.trim();
+  const author = document.getElementById('f-fullName').value.trim();
+  const sel    = document.getElementById('f-category');
+  const cat    = sel.options[sel.selectedIndex].text;
+
+  if (modalCtx === 'book')       addBookRow(title, author, cat);
+  if (modalCtx === 'bestseller') addBsRow(title, author, cat);
+
+  showToast('Data saved successfully! 🎉', 'success');
+  closeModal();
+});
+
+function resetForm() {
+  document.getElementById('mainForm').reset();
+  document.querySelectorAll('#mainForm .form-input, #mainForm .form-textarea').forEach(e => e.classList.remove('error'));
+  document.querySelectorAll('#mainForm .error-msg').forEach(e => e.classList.remove('show'));
+}
+
+/* ════════════════════════════════════════
+   DYNAMIC TABLE ROWS
+════════════════════════════════════════ */
+const avList = ['av-blue','av-pink','av-green','av-orange','av-purple','av-teal'];
+const emoBook = ['📖','📘','📗','📙','📕','📓'];
+function rAv()    { return avList[Math.floor(Math.random() * avList.length)]; }
+function rEmoji() { return emoBook[Math.floor(Math.random() * emoBook.length)]; }
+function esc(s)   { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function animRow(row) {
+  row.style.opacity = '0'; row.style.transform = 'translateY(-10px)';
+  row.style.transition = 'none';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    row.style.transition = 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.34,1.38,0.64,1)';
+    row.style.opacity = '1'; row.style.transform = 'translateY(0)';
+  }));
+}
+
+function addBookRow(title, author, cat) {
+  const tbody = document.getElementById('bookTableBody');
+  const num   = String(tbody.rows.length + 1).padStart(3, '0');
+  const row   = tbody.insertRow(0);
+  row.innerHTML = `
+    <td><span class="stat-num">${num}</span></td>
+    <td><div class="person-cell">
+      <div class="person-av ${rAv()}" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">${rEmoji()}</div>
+      <div><div class="person-name">${esc(title)}</div><div class="person-sub">New Entry</div></div>
+    </div></td>
+    <td>${esc(author)}</td>
+    <td><span class="badge badge-blue">${esc(cat)}</span></td>
+    <td>${new Date().getFullYear()}</td>
+    <td><span class="badge badge-green">Available</span></td>
+    <td><div class="action-cell">
+      <button class="btn-edit" onclick="openModal('book')">Edit</button>
+      <button class="btn-del" onclick="deleteRow(this)">Delete</button>
+    </div></td>`;
+  animRow(row);
+}
+
+function addBsRow(title, author, cat) {
+  const tbody = document.getElementById('bsTableBody');
+  const rank  = tbody.rows.length + 1;
+  const row   = tbody.insertRow();
+  row.innerHTML = `
+    <td><span class="rank-badge rank-n">${rank}</span></td>
+    <td><div class="person-cell">
+      <div class="person-av ${rAv()}" style="border-radius:10px;width:34px;height:34px;font-size:0.85rem">📚</div>
+      <div><div class="person-name">${esc(title)}</div><div class="person-sub">${esc(author)}</div></div>
+    </div></td>
+    <td>${esc(author)}</td>
+    <td><span class="badge badge-blue">${esc(cat)}</span></td>
+    <td><span class="stat-num">—</span></td>
+    <td><span class="stars">★★★★☆</span><span class="rating-val">4.5</span></td>
+    <td><div class="action-cell">
+      <button class="btn-edit" onclick="openModal('bestseller')">Edit</button>
+      <button class="btn-del" onclick="deleteRow(this)">Delete</button>
+    </div></td>`;
+  animRow(row);
+}
+
+function deleteRow(btn) {
+  const row = btn.closest('tr');
+  row.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+  row.style.opacity = '0'; row.style.transform = 'translateX(16px)';
+  setTimeout(() => { row.remove(); showToast('Entry deleted.'); }, 300);
+}
+
+/* ════════════════════════════════════════
+   FOLLOW TOGGLE
+════════════════════════════════════════ */
+function toggleFollow(btn) {
+  if (btn.classList.contains('following')) {
+    btn.classList.remove('following'); btn.textContent = '+ Follow'; showToast('Unfollowed mentor.');
+  } else {
+    btn.classList.add('following'); btn.textContent = '✓ Following'; showToast('Now following this mentor!', 'success');
+  }
+}
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+let _tt;
+function showToast(msg, type = '') {
+  const el = document.getElementById('toast');
+  clearTimeout(_tt);
+  el.className = 'toast' + (type ? ' ' + type : '');
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.add('show');
+  _tt = setTimeout(() => el.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
